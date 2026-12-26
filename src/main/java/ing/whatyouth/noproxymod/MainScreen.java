@@ -11,8 +11,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import nofrills.config.Config;
-import nofrills.hud.clickgui.Settings;
+import nofrills.hud.clickgui.SettingsScreen;
 import nofrills.hud.clickgui.components.PlainLabel;
+import nofrills.hud.clickgui.settings.*;
 import nofrills.misc.RenderColor;
 import nofrills.misc.Utils;
 
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class MainScreen extends Settings {
+public class MainScreen extends SettingsScreen {
     public static final ButtonComponent.Renderer buttonRendererGreen = (context, button, _) -> {
         context.fill(button.getX(), button.getY(), button.getX() + button.getWidth(), button.getY() + button.getHeight(), 0xff101010);
         context.outline(button.getX(), button.getY(), button.getWidth(), button.getHeight(), RenderColor.GREEN.argb());
@@ -49,7 +50,7 @@ public class MainScreen extends Settings {
     private static List<FlowLayout> buildServers() {
         List<FlowLayout> list = new ArrayList<>();
         List<ButtonComponent> buttons = new ArrayList<>();
-        list.add(new Settings.Separator("Servers"));
+        list.add(new Separator("Servers"));
         for (Server server : Servers.get()) {
             FlowLayout layout = UIContainers.horizontalFlow(Sizing.content(), Sizing.content());
             layout.padding(Insets.of(5)).horizontalAlignment(HorizontalAlignment.LEFT);
@@ -94,12 +95,12 @@ public class MainScreen extends Settings {
 
     public static MainScreen build(Screen previous) {
         List<FlowLayout> list = buildServers();
-        list.add(new Settings.BigButton("Refresh", _ -> Servers.refresh()));
-        list.add(new Settings.Separator("Options"));
-        list.add(new Settings.Toggle("Auto Connect", NoProxy.autoConnect, "Automatically connects to the last selected server."));
-        list.add(new Settings.EnumToggle<>("Button Positioning", NoProxy.positioning, "The positioning of the button in the multiplayer screen."));
-        list.add(new Settings.TextInput("Username", NoProxy.username, "Your NoProxy account username. Used for authentication."));
-        list.add(new Settings.TextInput("Password", "", "", "Your NoProxy account password. Used for authentication.\nThis input field will appear as empty to not reveal your password.", NoProxy.password::set));
+        list.add(new BigButton("Refresh", _ -> Servers.refresh()));
+        list.add(new Separator("Options"));
+        list.add(new Toggle("Auto Connect", NoProxy.autoConnect, "Automatically connects to the last selected server."));
+        list.add(new EnumToggle<>("Button Positioning", NoProxy.positioning, "The positioning of the button in the multiplayer screen."));
+        list.add(new TextInput("Username", NoProxy.username, "Your NoProxy account username. Used for authentication."));
+        list.add(new TextInput("Password", "", "", "Your NoProxy account password. Used for authentication.\nThis input field will appear as empty to not reveal your password.", NoProxy.password::set));
         return new MainScreen(list, previous);
     }
 

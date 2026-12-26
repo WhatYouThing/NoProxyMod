@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
 }
 
@@ -32,7 +32,7 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     implementation 'com.github.WhatYouThing:owo-lib:26.3-SNAPSHOT'
-    implementation "maven.modrinth:qpZgAErQ:Isy8vPlV" // nofrills release from modrinth maven
+    implementation "maven.modrinth:qpZgAErQ:w5pQ49FL" // nofrills release from modrinth maven
 
     implementation "io.netty:netty-handler-proxy:4.2.21.Final"
     include "io.netty:netty-handler-proxy:4.2.21.Final"
